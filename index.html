@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Γλωσσάρι & Πίνακες — Βιολογία ΟΠ Γ΄ Λυκείου</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;900&family=Literata:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#0a0f1a; --surf:#111827; --surf2:#1a2235; --border:rgba(30,45,69,0.8);
+  --text:#f1f5f9; --text2:#94a3b8; --text3:#64748b;
+  --cyan:#06b6d4; --cyan2:#22d3ee; --blue:#3b82f6; --blue2:#60a5fa;
+  --green:#10b981; --green2:#34d399; --amber:#f59e0b; --amber2:#fbbf24;
+  --rose:#f43f5e; --rose2:#fb7185; --violet:#8b5cf6; --violet2:#a78bfa;
+  --r:12px; --max-w:960px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:80px}
+a{color:inherit;text-decoration:none}
+
+/* HEADER */
+header{background:linear-gradient(135deg,rgba(6,182,212,.08),rgba(59,130,246,.05));border-bottom:1px solid var(--border);padding:1.4rem 1.5rem 1rem}
+.hdr-inner{max-width:var(--max-w);margin:0 auto}
+.hdr-label{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan2);margin-bottom:.35rem}
+header h1{font-size:1.4rem;font-weight:900;background:linear-gradient(135deg,var(--cyan2),var(--blue2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.2}
+header .sub{font-size:.82rem;color:var(--text3);margin-top:.3rem}
+
+/* TABS */
+.tab-nav{background:var(--surf);border-bottom:1px solid var(--border);display:flex;gap:0;overflow-x:auto;position:sticky;top:0;z-index:50}
+.tab-btn{padding:.85rem 1.4rem;font-family:'Sora',sans-serif;font-size:.85rem;font-weight:600;background:none;border:none;color:var(--text3);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .2s}
+.tab-btn.active{color:var(--cyan2);border-bottom-color:var(--cyan2);background:rgba(6,182,212,.05)}
+.tab-btn:hover:not(.active){color:var(--text2);background:rgba(255,255,255,.02)}
+
+/* MAIN */
+main{max-width:var(--max-w);margin:0 auto;padding:1.5rem}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* SEARCH */
+.search-row{display:flex;gap:.7rem;margin-bottom:1.2rem;flex-wrap:wrap;align-items:center}
+.search-input{flex:1;min-width:200px;padding:.65rem 1rem;background:var(--surf2);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Sora',sans-serif;font-size:.88rem;outline:none;transition:border .2s}
+.search-input:focus{border-color:var(--cyan)}
+.search-input::placeholder{color:var(--text3)}
+.filter-select{padding:.65rem .9rem;background:var(--surf2);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-family:'Sora',sans-serif;font-size:.84rem;cursor:pointer;outline:none}
+.filter-select option{background:var(--surf2)}
+.result-count{font-size:.8rem;color:var(--text3);padding:.4rem 0}
+
+/* GLOSSARY CARDS */
+.glossary-grid{display:flex;flex-direction:column;gap:.6rem}
+.term-card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border .2s}
+.term-card:hover{border-color:rgba(6,182,212,.3)}
+.term-header{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.1rem;cursor:pointer;justify-content:space-between}
+.term-left{display:flex;align-items:center;gap:.8rem;flex:1}
+.term-name{font-size:.95rem;font-weight:700;color:var(--text)}
+.term-toggle{color:var(--text3);font-size:.8rem;transition:transform .25s;flex-shrink:0}
+.term-card.expanded .term-toggle{transform:rotate(180deg)}
+.term-body{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .25s}
+.term-body.open{max-height:500px;padding:.1rem 1.1rem .9rem}
+.term-def{font-family:'Literata',serif;font-size:.9rem;color:var(--text2);line-height:1.7}
+
+/* BADGES */
+.badge{display:inline-block;padding:.18rem .5rem;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.b-cyan{background:rgba(6,182,212,.15);color:var(--cyan2)}
+.b-blue{background:rgba(59,130,246,.15);color:var(--blue2)}
+.b-green{background:rgba(16,185,129,.15);color:var(--green2)}
+.b-amber{background:rgba(245,158,11,.15);color:var(--amber2)}
+.b-rose{background:rgba(244,63,94,.15);color:var(--rose2)}
+.b-violet{background:rgba(139,92,246,.15);color:var(--violet2)}
+
+/* ACCORDION */
+.acc-item{border:1px solid var(--border);border-radius:var(--r);margin-bottom:.7rem;overflow:hidden}
+.acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;background:var(--surf2);color:var(--text);font-family:'Sora',sans-serif;font-weight:600;font-size:.9rem;border:none;cursor:pointer;text-align:left;gap:.5rem}
+.acc-btn:hover{background:rgba(6,182,212,.08)}
+.acc-icon{color:var(--cyan2);transition:transform .3s;flex-shrink:0}
+.acc-btn.open .acc-icon{transform:rotate(180deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 1.2rem;background:var(--surf);color:var(--text2);font-size:.86rem;line-height:1.7}
+.acc-body.open{max-height:5000px;padding:1rem 1.2rem}
+
+/* TABLES */
+.tbl-wrap{overflow-x:auto;border-radius:var(--r);border:1px solid var(--border);margin-bottom:1.2rem}
+table{width:100%;border-collapse:collapse}
+thead tr{background:rgba(6,182,212,.06)}
+th{font-size:.73rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--cyan2);padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--border)}
+td{padding:.7rem 1rem;font-size:.84rem;color:var(--text2);border-bottom:1px solid rgba(30,45,69,.5);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+td strong{color:var(--text)}
+td ol,td ul{padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
+td li{color:var(--text2)}
+
+/* STEPS */
+.step-list{display:flex;flex-direction:column;gap:.4rem;padding:.2rem 0}
+.step{display:flex;gap:.8rem;align-items:flex-start}
+.step-num{background:rgba(6,182,212,.15);color:var(--cyan2);border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;margin-top:.1rem}
+.step-txt{font-size:.84rem;color:var(--text2);line-height:1.6}
+.step-txt strong{color:var(--text)}
+
+/* FLASHCARDS */
+.fc-controls{display:flex;gap:.7rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.fc-counter{font-size:.82rem;color:var(--text3);margin-left:auto}
+.fc-wrap{perspective:1000px;cursor:pointer;user-select:none}
+.fc{position:relative;width:100%;min-height:200px;transform-style:preserve-3d;transition:transform .5s;border-radius:var(--r)}
+.fc.flipped{transform:rotateY(180deg)}
+.fc-front,.fc-back{position:absolute;width:100%;min-height:200px;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem;text-align:center}
+.fc-front{background:var(--surf2);border:1px solid var(--border)}
+.fc-back{background:rgba(6,182,212,.07);border:1px solid rgba(6,182,212,.3);transform:rotateY(180deg)}
+.fc-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;color:var(--cyan2);text-transform:uppercase;margin-bottom:.8rem}
+.fc-q{font-size:1.05rem;font-weight:700;color:var(--text);line-height:1.5}
+.fc-a{font-family:'Literata',serif;font-size:.9rem;color:var(--text2);line-height:1.7}
+.fc-hint{font-size:.75rem;color:var(--text3);margin-top:1rem}
+.fc-nav{display:flex;gap:.7rem;margin-top:.8rem;justify-content:center}
+.btn{padding:.55rem 1.1rem;border-radius:8px;background:var(--surf2);border:1px solid var(--border);color:var(--text2);font-family:'Sora',sans-serif;font-size:.84rem;cursor:pointer;transition:all .2s}
+.btn:hover{background:rgba(6,182,212,.1);color:var(--cyan2);border-color:var(--cyan)}
+.btn-sm{padding:.38rem .75rem;font-size:.78rem}
+.btn-cyan{background:rgba(6,182,212,.12);border-color:rgba(6,182,212,.3);color:var(--cyan2)}
+.btn-cyan:hover{background:rgba(6,182,212,.22)}
+
+/* ENZYME BADGES */
+.proc-antigh{background:rgba(6,182,212,.12);color:var(--cyan2)}
+.proc-meta{background:rgba(59,130,246,.12);color:var(--blue2)}
+.proc-metaf{background:rgba(139,92,246,.12);color:var(--violet2)}
+.proc-anti{background:rgba(16,185,129,.12);color:var(--green2)}
+
+/* SECTION TITLE */
+.section-title{font-size:1rem;font-weight:700;color:var(--cyan2);margin-bottom:.9rem;padding-bottom:.5rem;border-bottom:1px solid var(--border)}
+.card{background:var(--surf);border:1px solid var(--border);border-radius:var(--r);padding:1.4rem;margin-bottom:1.2rem}
+
+/* BOTTOM NAV */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(10,15,26,.95);backdrop-filter:blur(10px);border-top:1px solid var(--border);display:flex;justify-content:center;gap:.8rem;padding:.65rem 1rem;z-index:100}
+.bn-btn{padding:.45rem .9rem;border-radius:8px;background:var(--surf2);border:1px solid var(--border);color:var(--text2);font-size:.82rem;transition:all .2s}
+.bn-btn:hover{background:rgba(6,182,212,.12);color:var(--cyan2);border-color:var(--cyan)}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:3rem 1rem;color:var(--text3);font-size:.9rem}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  header h1{font-size:1.15rem}
+  .tab-btn{padding:.7rem .9rem;font-size:.8rem}
+  .term-name{font-size:.88rem}
+  .fc-q{font-size:.95rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="hdr-inner">
+  <div class="hdr-label">Βιολογία ΟΠ &rsaquo; Γ΄ Λυκείου &rsaquo; Reference Hub</div>
+  <h1>Γλωσσάρι Ορισμών &amp; Πίνακες</h1>
+  <div class="sub">Α΄ &amp; Β΄ Τεύχος &nbsp;·&nbsp; Ένζυμα &amp; Διαδικασίες &nbsp;·&nbsp; Flashcards</div>
+</div>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('glossary',this)">📖 Γλωσσάρι</button>
+  <button class="tab-btn" onclick="switchTab('tables',this)">📊 Πίνακες</button>
+  <button class="tab-btn" onclick="switchTab('flashcards',this)">🃏 Flashcards</button>
+</nav>
+
+<main>
+<!-- ====== TAB 1: GLOSSARY ====== -->
+<section id="tab-glossary" class="tab-panel active">
+  <div class="search-row">
+    <input type="text" class="search-input" id="termSearch" placeholder="🔍 Αναζήτηση όρου..." oninput="filterTerms()">
+    <select class="filter-select" id="filterTeuchos" onchange="filterTerms()">
+      <option value="">Τεύχος: Όλα</option>
+      <option value="A">Α΄ Τεύχος</option>
+      <option value="B">Β΄ Τεύχος</option>
+    </select>
+    <select class="filter-select" id="filterKef" onchange="filterTerms()">
+      <option value="">Κεφάλαιο: Όλα</option>
+    </select>
+  </div>
+  <div class="result-count" id="resultCount"></div>
+  <div class="glossary-grid" id="glossaryGrid"></div>
+</section>
+
+<!-- ====== TAB 2: TABLES ====== -->
+<section id="tab-tables" class="tab-panel">
+  <div class="card">
+    <div class="section-title">Πίνακας Ενζύμων</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Ένζυμο</th><th>Ρόλος</th><th>Διαδικασία</th><th>Εντοπισμός</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>DNA ελικάσες</strong></td>
+            <td>Σπάζουν δεσμούς υδρογόνου μεταξύ των δύο αλυσίδων &mdash; αποδιάταξη του DNA</td>
+            <td><span class="badge b-cyan">Αντιγραφή</span></td>
+            <td>Πυρήνας, μιτοχόνδρια, χλωροπλάστες, βακτήρια</td>
+          </tr>
+          <tr>
+            <td><strong>Πριμόσωμα</strong></td>
+            <td>Συνθέτει πρωταρχικά τμήματα RNA στις θέσεις έναρξης αντιγραφής</td>
+            <td><span class="badge b-cyan">Αντιγραφή</span></td>
+            <td>Πυρήνας, βακτήρια</td>
+          </tr>
+          <tr>
+            <td><strong>DNA πολυμεράση</strong></td>
+            <td>Επιμηκύνει &amp; συνθέτει DNA &bull; Απομακρύνει πρωταρχικά τμήματα &bull; Επιδιορθώνει σφάλματα</td>
+            <td><span class="badge b-cyan">Αντιγραφή</span></td>
+            <td>Πυρήνας, μιτοχόνδρια, χλωροπλάστες, βακτήρια</td>
+          </tr>
+          <tr>
+            <td><strong>DNA δεσμάση</strong></td>
+            <td>Ενώνει τμήματα ασυνεχούς αλυσίδας &bull; Συνδέει κομμάτια από διαδοχικές θέσεις έναρξης</td>
+            <td><span class="badge b-cyan">Αντιγραφή</span></td>
+            <td>Πυρήνας, μιτοχόνδρια, χλωροπλάστες, βακτήρια</td>
+          </tr>
+          <tr>
+            <td><strong>Επιδιορθωτικά ένζυμα</strong></td>
+            <td>Επιδιορθώνουν σφάλματα στην αλληλουχία βάσεων του DNA</td>
+            <td><span class="badge b-cyan">Αντιγραφή</span></td>
+            <td>Πυρήνας</td>
+          </tr>
+          <tr>
+            <td><strong>Μεταγραφικοί παράγοντες</strong></td>
+            <td>Βοηθούν την RNA πολυμεράση να προσδεθεί στον υποκινητή</td>
+            <td><span class="badge b-blue">Μεταγραφή</span></td>
+            <td>Πυρήνας, μιτοχόνδρια, χλωροπλάστες, βακτήρια</td>
+          </tr>
+          <tr>
+            <td><strong>RNA πολυμεράση</strong></td>
+            <td>Τοπικό ξετύλιγμα διπλής έλικας &bull; Τοποθετεί ριβονουκλεοτίδια κατά 5΄→3΄ &bull; Σύνθεση RNA</td>
+            <td><span class="badge b-blue">Μεταγραφή</span></td>
+            <td>Πυρήνας, μιτοχόνδρια, χλωροπλάστες, βακτήρια</td>
+          </tr>
+          <tr>
+            <td><strong>Αντίστροφη μεταγραφάση</strong></td>
+            <td>Συνθέτει DNA με καλούπι RNA (cDNA σύνθεση)</td>
+            <td><span class="badge b-violet">Αντίστροφη μεταγραφή</span></td>
+            <td>Ρετροϊοί</td>
+          </tr>
+          <tr>
+            <td><strong>Περιοριστικές ενδονουκλεάσες</strong></td>
+            <td>Αναγνωρίζουν και κόβουν συγκεκριμένες αλληλουχίες DNA (παλίνδρομες)</td>
+            <td><span class="badge b-green">Ανασυνδυασμένο DNA</span></td>
+            <td>Βακτήρια</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ΔΙΑΔΙΚΑΣΙΕΣ ACCORDION -->
+  <div class="card">
+    <div class="section-title">Διαδικασίες βήμα-βήμα</div>
+
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🔵 Δημιουργία Καρυότυπου</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Επαγωγή της διαίρεσης με ουσίες μιτογόνου δράσης</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt"><strong>Σταμάτημα</strong> των διαιρούμενων κυττάρων στη <strong>μετάφαση</strong> (π.χ. με κολχικίνη)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Επώαση σε <strong>υποτονικό διάλυμα</strong> για διάρρηξη της κυτταρικής μεμβράνης</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Άπλωμα χρωμοσωμάτων σε αντικειμενοφόρο πλάκα</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt"><strong>Χρώση</strong> χρωμοσωμάτων</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-txt">Παρατήρηση με οπτικό μικροσκόπιο &mdash; φωτογράφηση &mdash; ταξινόμηση ζευγών</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🔵 Αντιγραφή DNA</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt"><strong>DNA ελικάσες</strong> ανοίγουν τις αλυσίδες στη θέση έναρξης αντιγραφής</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt"><strong>Πριμόσωμα</strong> δημιουργεί συμπληρωματικό πρωταρχικό τμήμα RNA</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt"><strong>DNA πολυμεράση</strong> συνθέτει DNA κατά 5΄→3΄, συμπληρωματικά στη μητρική αλυσίδα</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">DNA πολυμεράση <strong>απομακρύνει</strong> πρωταρχικά τμήματα RNA και τα αντικαθιστά με DNA</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt"><strong>DNA δεσμάση</strong> ενώνει κομμάτια DNA στον ασυνεχή κλώνο</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-txt"><strong>Επιδιορθωτικά ένζυμα</strong> ελέγχουν πιστότητα αντιγραφής &mdash; διορθώνουν σφάλματα</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🔵 Μεταγραφή</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt"><strong>RNA πολυμεράση</strong> με τη βοήθεια <strong>μεταγραφικών παραγόντων</strong> προσδένεται στον <strong>υποκινητή</strong></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Τοπικό ξεδίπλωμα της διπλής έλικας</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Τοποθέτηση ριβονουκλεοτιδίων απέναντι από δεσοξυριβονουκλεοτίδια της <strong>μη κωδικής αλυσίδας</strong></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Σύνδεση με <strong>3΄-5΄ φωσφοδιεστερικό δεσμό</strong> &mdash; σύνθεση κατά 5΄→3΄</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Μεταγραφή σταματά στις <strong>αλληλουχίες λήξης</strong> &mdash; απελευθέρωση RNA</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🔵 Μετάφραση (Πρωτεϊνοσύνθεση)</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <p style="font-size:.8rem;color:var(--cyan2);font-weight:700;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.06em">ΕΝΑΡΞΗ</p>
+        <div class="step-list" style="margin-bottom:.9rem">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">mRNA συνδέεται μέσω της <strong>5΄ αμετάφραστης περιοχής</strong> με τη μικρή ριβοσωμική υπομονάδα</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Πρώτο κωδικόνιο: <strong>AUG</strong> (κωδικοποιεί μεθειονίνη)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Προσκόλληση tRNA με μεθειονίνη &mdash; σχηματισμός <strong>συμπλόκου έναρξης</strong></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Σύνδεση μεγάλης και μικρής υπομονάδας ριβοσώματος</div></div>
+        </div>
+        <p style="font-size:.8rem;color:var(--cyan2);font-weight:700;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.06em">ΕΠΙΜΗΚΥΝΣΗ</p>
+        <div class="step-list" style="margin-bottom:.9rem">
+          <div class="step"><div class="step-num">5</div><div class="step-txt">2ο tRNA τοποθετείται στο ριβόσωμα &mdash; σχηματισμός <strong>πεπτιδικού δεσμού</strong> μεταξύ αμινοξέων</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-txt">1ο tRNA ελευθερώνεται &mdash; ριβόσωμα μετακινείται κατά ένα κωδικόνιο κατά 5΄→3΄</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-txt">Επανάληψη &mdash; πολυπεπτιδική αλυσίδα επιμηκύνεται</div></div>
+        </div>
+        <p style="font-size:.8rem;color:var(--cyan2);font-weight:700;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.06em">ΛΗΞΗ</p>
+        <div class="step-list">
+          <div class="step"><div class="step-num">8</div><div class="step-txt">Ριβόσωμα φτάνει σε κωδικόνιο λήξης (<strong>UAA, UAG, UGA</strong>) &mdash; δεν υπάρχουν αντίστοιχα tRNA</div></div>
+          <div class="step"><div class="step-num">9</div><div class="step-txt">Τελευταίο tRNA ελευθερώνεται &mdash; πρωτεΐνη αποδεσμεύεται από ριβόσωμα</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEF 4 -->
+  <div class="card">
+    <div class="section-title">Κεφ. 4 — Ανασυνδυασμένο DNA &amp; Βιβλιοθήκες</div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟢 Μεταφορά γενετικού υλικού (γενική διαδικασία)</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Κατασκευή <strong>ανασυνδυασμένου DNA</strong> με περιοριστικές ενδονουκλεάσες + DNA δεσμάση</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Μεταφορά ανασυνδυασμένου DNA σε <strong>κύτταρο-ξενιστή</strong> (μετασχηματισμός)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Επιλογή και απομόνωση μετασχηματισμένων κυττάρων (με αντιβιοτικά)</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Επιλογή επιθυμητού βακτηριακού κλώνου με <strong>ανιχνευτές</strong></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟢 Κατασκευή Γονιδιωματικής Βιβλιοθήκης</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt"><strong>Απομόνωση DNA/γονιδιώματος</strong> οργανισμού-δότη</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt"><strong>Κοπή</strong> με περιοριστική ενδονουκλεάση σε τυχαία τμήματα</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Επιλογή πλασμιδίου-φορέα με: θέση έναρξης αντιγραφής, γονίδιο ανθεκτικότητας σε αντιβιοτικό, θέση αναγνώρισης ενδονουκλεάσης</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Κοπή πλασμιδίου με <strong>ίδια ενδονουκλεάση</strong> → δημιουργία συμπληρωματικών κολλωδών άκρων</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Ανάμιξη τμημάτων DNA + πλασμιδίων → υβριδισμός με δεσμούς υδρογόνου</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-txt"><strong>DNA δεσμάση</strong> ενώνει με 3΄-5΄ φωσφοδιεστερικό δεσμό → <strong>ανασυνδυασμένα πλασμίδια</strong></div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-txt"><strong>Μετασχηματισμός</strong> βακτηρίων &mdash; εισαγωγή ανασυνδυασμένων πλασμιδίων</div></div>
+          <div class="step"><div class="step-num">8</div><div class="step-txt">Επιλογή μετασχηματισμένων βακτηρίων με <strong>αντιβιοτικό</strong></div></div>
+          <div class="step"><div class="step-num">9</div><div class="step-txt"><strong>Κλωνοποίηση</strong> &mdash; κάθε βακτήριο δίνει κλώνο με αντίγραφα ενός πλασμιδίου</div></div>
+          <div class="step"><div class="step-num">10</div><div class="step-txt">Επιλογή κλώνων με <strong>ανιχνευτές</strong> (υβριδοποίηση)</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟢 Κατασκευή cDNA Βιβλιοθήκης</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Απομόνωση <strong>ολικού ώριμου mRNA</strong> από κύτταρα-στόχους</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Σύνθεση συμπληρωματικής αλυσίδας DNA (<strong>cDNA</strong>) με <strong>αντίστροφη μεταγραφάση</strong> (καλούπι: mRNA)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Αποικοδόμηση mRNA</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Σχηματισμός <strong>δίκλωνου DNA</strong></div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Εισαγωγή σε πλασμίδια/βακτηριοφάγους &rarr; κλωνοποίηση (βλ. γονιδιωματική βιβλιοθήκη)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEF 8 -->
+  <div class="card">
+    <div class="section-title">Κεφ. 8 — Εφαρμογές Βιοτεχνολογίας</div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟣 Παραγωγή Ινσουλίνης</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Απομόνωση ολικού mRNA από κύτταρα <strong>ανθρώπινου παγκρέατος</strong></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Κατασκευή cDNA</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Ενσωμάτωση cDNA σε <strong>πλασμίδια</strong></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Μετασχηματισμός βακτηρίων με τα ανασυνδυασμένα πλασμίδια</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Πολλαπλασιασμός σε υγρό θρεπτικό &mdash; επιλογή βακτηρίων με γονίδιο ινσουλίνης</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-txt">Ανάπτυξη σε <strong>βιοαντιδραστήρα</strong> &mdash; παραγωγή προϊνσουλίνης</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-txt">Ενζυμική αφαίρεση ενδιάμεσου πεπτιδίου &rarr; <strong>ινσουλίνη</strong></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟣 Παραγωγή Μονοκλωνικών Αντισωμάτων</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Έγχυση <strong>αντιγόνου</strong> σε ποντικό</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Παραγωγή εξειδικευμένων <strong>Β-λεμφοκυττάρων</strong></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Αφαίρεση σπλήνα &mdash; απομόνωση Β-λεμφοκυττάρων</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt"><strong>Σύντηξη</strong> με καρκινικά κύτταρα &rarr; <strong>υβριδώματα</strong></div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Καλλιέργεια υβριδωμάτων &mdash; παραγωγή μονοκλωνικών αντισωμάτων επ' αόριστον</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟣 Γονιδιακή Θεραπεία ex-vivo (ADA έλλειψη)</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Απομόνωση <strong>λεμφοκυττάρων</strong> από τον ασθενή</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Πολλαπλασιασμός σε κυτταροκαλλιέργεια</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Ενσωμάτωση <strong>φυσιολογικού γονιδίου ADA</strong> σε φορέα-ιό</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Εισαγωγή ιού στα λεμφοκύτταρα &rarr; ενσωμάτωση γονιδίου</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Επιστροφή μετασχηματισμένων λεμφοκυττάρων με <strong>ενδοφλέβια ένεση</strong></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟣 Γονιδιακή Θεραπεία in-vivo (Κυστική Ίνωση)</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Ενσωμάτωση φυσιολογικού γονιδίου σε <strong>αδενοϊό</strong> (φορέας-ιός για πνευμονικά κύτταρα)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Εισαγωγή ανασυνδυασμένου ιού με <strong>ψεκασμό πνεύμονα</strong> μέσω βρογχοσκοπίου</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Ιός ενσωματώνει φυσιολογικό γονίδιο σε κύτταρα πνεύμονα</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Κύτταρα παράγουν <strong>φυσιολογική πρωτεΐνη CFTR</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEF 9 -->
+  <div class="card">
+    <div class="section-title">Κεφ. 9 — Διαγονιδιακοί Οργανισμοί &amp; Κλωνοποίηση</div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟠 Διαγονιδιακά Φυτά (Agrobacterium)</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Απομόνωση βακτηρίου <strong>Agrobacterium tumefaciens</strong></div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Απομόνωση <strong>πλασμιδίου Ti</strong></div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Απενεργοποίηση γονιδίων που προκαλούν όγκους</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Εισαγωγή επιθυμητού γονιδίου στο πλασμίδιο Ti (γενετική μηχανική)</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Εισαγωγή ανασυνδυασμένου πλασμιδίου σε φυτικά κύτταρα καλλιέργειας</div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-txt">Μετασχηματισμένα κύτταρα &rarr; <strong>γενετικά τροποποιημένο φυτό</strong></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟠 Διαγονιδιακά Ζώα (παραγωγή φαρμακευτικής πρωτεΐνης)</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Απομόνωση γονιδίου φαρμακευτικής πρωτεΐνης</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt"><strong>Μικροέγχυση</strong> γονιδίου σε ζυγωτό (γονιμοποιημένο ωάριο)</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt">Τοποθέτηση τροποποιημένου ζυγωτού σε μήτρα <strong>θετής μητέρας</strong></div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt">Γέννηση <strong>διαγονιδιακού ζώου</strong></div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Διασταυρώσεις για μεταφορά σε επόμενες γενιές &mdash; απομόνωση &amp; καθαρισμός πρωτεΐνης</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="acc-item">
+      <button class="acc-btn" onclick="toggleAcc(this)">
+        <span>🟠 Κλωνοποίηση (Dolly)</span><span class="acc-icon">▼</span>
+      </button>
+      <div class="acc-body">
+        <div class="step-list">
+          <div class="step"><div class="step-num">1</div><div class="step-txt">Απομόνωση ωαρίων από ένα πρόβατο (&ldquo;δότης ωαρίου&rdquo;)</div></div>
+          <div class="step"><div class="step-num">2</div><div class="step-txt">Απομόνωση <strong>σωματικών κυττάρων</strong> (μαστικός αδένας) από άλλο πρόβατο</div></div>
+          <div class="step"><div class="step-num">3</div><div class="step-txt"><strong>Απομάκρυνση πυρήνα</strong> από το ωάριο (ενοπυρήνωση)</div></div>
+          <div class="step"><div class="step-num">4</div><div class="step-txt"><strong>Σύντηξη</strong> πυρήνα σωματικού κυττάρου με ωάριο &rarr; διπλοειδής αριθμός χρωμοσωμάτων</div></div>
+          <div class="step"><div class="step-num">5</div><div class="step-txt">Επαγωγή κυτταρικών διαιρέσεων με <strong>ηλεκτρική διέγερση</strong></div></div>
+          <div class="step"><div class="step-num">6</div><div class="step-txt">Μεταφορά εμβρύου (3-4 διαιρέσεις) σε <strong>τρίτο πρόβατο</strong> (θετή μητέρα)</div></div>
+          <div class="step"><div class="step-num">7</div><div class="step-txt">Κυοφορία &rarr; Γέννηση <strong>Dolly</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KEF 7 -->
+  <div class="card">
+    <div class="section-title">Κεφ. 7 — Βιομηχανική Καλλιέργεια Μικροοργανισμών</div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>Στάδιο Καλλιέργειας</th><th>Τελική Κατεργασία</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>
+              <ol>
+                <li>Αποστείρωση συσκευών &amp; θρεπτικού υλικού</li>
+                <li><strong>Εμβολιασμός</strong>: προσθήκη μικρής ποσότητας μικροοργανισμού</li>
+                <li>Επώαση σε σταθερή θερμοκρασία (κλίβανος)</li>
+                <li>12-72 ώρες: παραγωγή μεγάλου αριθμού βακτηρίων</li>
+                <li>Προαιρετικά: κατάψυξη (-80°C) σε αδρανή μορφή</li>
+              </ol>
+            </td>
+            <td>
+              <strong>Διαχωρισμός</strong> υγρών/στερεών:<br>
+              &bull; Διήθηση ή Φυγοκέντριση<br><br>
+              <strong>Το προϊόν βρίσκεται</strong>:<br>
+              &bull; Στα υγρά: πρωτεΐνες, ιντερφερόνες, αντιβιοτικά<br>
+              &bull; Στα στερεά: κύτταρα ή ενδοκυτταρικά συστατικά<br><br>
+              <strong>Τελικός καθαρισμός</strong>:<br>
+              Χρωματογραφία, Εκχύλιση, Απόσταξη
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+<!-- ====== TAB 3: FLASHCARDS ====== -->
+<section id="tab-flashcards" class="tab-panel">
+  <div class="fc-controls">
+    <select class="filter-select" id="fcKef" onchange="loadFlashcards()">
+      <option value="">Όλα τα Κεφάλαια</option>
+    </select>
+    <select class="filter-select" id="fcTeuchos" onchange="loadFlashcards()">
+      <option value="">Α΄ &amp; Β΄ Τεύχος</option>
+      <option value="A">Α΄ Τεύχος</option>
+      <option value="B">Β΄ Τεύχος</option>
+    </select>
+    <button class="btn btn-sm" onclick="shuffleCards()">🔀 Ανακάτεμα</button>
+    <span class="fc-counter" id="fcCounter">0 / 0</span>
+  </div>
+  <div id="fcWrap" class="fc-wrap" onclick="flipCard()">
+    <div class="fc" id="fcCard">
+      <div class="fc-front">
+        <div class="fc-label">Κάντε κλικ να ξεκινήσει</div>
+        <div class="fc-q" id="fcQ">Επιλέξτε κεφάλαιο ή ξεκινήστε με όλα</div>
+      </div>
+      <div class="fc-back">
+        <div class="fc-label">Ορισμός</div>
+        <div class="fc-a" id="fcA"></div>
+      </div>
+    </div>
+  </div>
+  <div class="fc-nav">
+    <button class="btn" onclick="prevCard()">← Προηγούμενο</button>
+    <button class="btn btn-cyan" onclick="nextCard()">Επόμενο →</button>
+  </div>
+  <p style="text-align:center;font-size:.75rem;color:var(--text3);margin-top:.8rem">Πληκτρολόγιο: ← → για πλοήγηση &nbsp;·&nbsp; Spacebar για αναστροφή</p>
+</section>
+
+</main>
+
+<nav class="bottom-nav">
+  <span class="bn-btn">Βιολογία ΟΠ &mdash; Reference Hub &nbsp;·&nbsp; Δρ. Δ. Καρυοφύλλης</span>
+</nav>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+var glossaryData = [
+  // ===== Α΄ ΤΕΥΧΟΣ =====
+  // Κεφ. 1 — Πρωτεΐνες
+  {t:"Αμινοξύ",d:"Δομική μονάδα (μονομερές) των πρωτεϊνών, που αποτελείται από ένα άτομο Η, μια αμινομάδα, μια καρβοξυλομάδα και μια πλευρική ομάδα (R), ενωμένα σε ένα κοινό άτομο άνθρακα.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Πεπτιδικός δεσμός",d:"Χημικός δεσμός που σχηματίζεται από την ένωση δύο αμινοξέων με απελευθέρωση νερού.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Διπεπτίδιο",d:"Μόριο που αποτελείται από δύο αμινοξέα συνδεδεμένα με πεπτιδικό δεσμό.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Πολυπεπτιδική αλυσίδα",d:"Πολυμερές από αμινοξέα.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Πρωτοταγής δομή",d:"Η αλληλουχία των αμινοξέων στο πρωτεϊνικό μόριο.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Δευτεροταγής δομή",d:"Το δεύτερο επίπεδο οργάνωσης των πρωτεϊνών, όπου η πολυπεπτιδική αλυσίδα αποκτά είτε ελικοειδή είτε πτυχωτή μορφή.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Τριτοταγής δομή",d:"Η αναδίπλωση της πολυπεπτιδικής αλυσίδας στο χώρο, ώστε να αποκτήσει μια καθορισμένη μορφή.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Τεταρτοταγής δομή",d:"Αφορά τη διαμόρφωση του πρωτεϊνικού μορίου, όταν αποτελείται από περισσότερες της μίας πολυπεπτιδικές αλυσίδες.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  {t:"Μετουσίωση",d:"Η καταστροφή της τρισδιάστατης δομής μιας πρωτεΐνης από ακραίες τιμές pH και θερμοκρασίας.",kef:"Κεφ.1",teu:"A",bc:"b-cyan"},
+  // Κεφ. 2 — Κυτταρικά οργανίδια
+  {t:"Κύτταρο",d:"Η δομική και λειτουργική μονάδα που εκδηλώνει το φαινόμενο της ζωής.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Ευκαρυωτικό κύτταρο",d:"Το κύτταρο το οποίο έχει σχηματισμένο πυρήνα.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Προκαρυωτικό κύτταρο",d:"Το κύτταρο που δε διαθέτει σχηματισμούς αποτελούμενους από στοιχειώδη μεμβράνη (εκτός της πλασματικής).",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Στοιχειώδης μεμβράνη",d:"Κάθε μεμβράνη που αποτελείται από λιπιδική διπλοστιβάδα και από πρωτεΐνες.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Ενδοπλασματικό δίκτυο",d:"Σύνολο αγωγών και κύστεων που διασχίζει και διαμερισματοποιεί το κυτταρόπλασμα. Διακρίνεται στο αδρό και στο λείο.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Αδρό ενδοπλασματικό δίκτυο",d:"Το ενδοπλασματικό δίκτυο που πάνω στην εξωτερική επιφάνεια των αγωγών του βρίσκονται ριβοσώματα.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Ριβόσωμα",d:"Μικρός σφαιρικός σχηματισμός χωρίς στοιχειώδη μεμβράνη, στον οποίο επιτελείται η πρωτεϊνοσύνθεση.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Μιτοχόνδριο",d:"Οργανίδιο που παράγει ενέργεια στη μορφή του ATP.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Μήτρα (μιτοχονδρίου)",d:"Η παχύρρευστη μάζα μέσα από την εσωτερική μεμβράνη των μιτοχονδρίων.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Χλωροπλάστης",d:"Οργανίδιο των φωτοσυνθετικών κυττάρων που περιέχει τις φωτοσυνθετικές χρωστικές.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Στρώμα (χλωροπλάστη)",d:"Η θεμέλια ουσία του χλωροπλάστη.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Θυλακοειδή",d:"Πεπλατυσμένα μεμβρανώδη κυστίδια στο στρώμα του χλωροπλάστη.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Grana",d:"Θυλακοειδή τοποθετημένα το ένα πάνω στο άλλο. Σε αυτά βρίσκονται οι φωτοχρωστικές.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Πυρήνας",d:"Οργανίδιο των ευκαρυωτικών κυττάρων, μέσα στο οποίο βρίσκεται το γενετικό υλικό.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Πυρηνικός φάκελος",d:"Το περίβλημα του πυρήνα, που αποτελείται από δύο στοιχειώδεις μεμβράνες, μια εσωτερική και μια εξωτερική.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Πυρηνικός πόρος",d:"Ανοίγματα στον πυρηνικό φάκελο που σχηματίζονται από τη συνένωση εξωτερικής και εσωτερικής μεμβράνης.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Πυρηνίσκος",d:"Δομή μέσα στον πυρήνα αποτελούμενη από DNA και RNA. Είναι υπεύθυνος για τη σύνθεση του rRNA.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Πλαστίδια",d:"Κατηγορία οργανιδίων στα φυτικά κύτταρα που προέρχονται από τα προπλαστίδια. Ανήκουν αμυλοπλάστες, χλωροπλάστες κ.ά.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  {t:"Κεντροσωμάτιο",d:"Οργανίδιο στα ζωικά κύτταρα που αποτελείται από τα κεντρύλλια. Είναι υπεύθυνο για τον σχηματισμό των μικροσωληνίσκων.",kef:"Κεφ.2",teu:"A",bc:"b-blue"},
+  // Κεφ. 3 — Ένζυμα
+  {t:"Ένζυμο",d:"Πρωτεΐνη με καταλυτικές ιδιότητες.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Καταλύτης",d:"Ουσία που επιταχύνει μια χημική αντίδραση.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Ενεργό κέντρο",d:"Το μέρος του ενζύμου στο οποίο γίνεται η σύνδεση με το υπόστρωμα, με αποτέλεσμα τη διευκόλυνση της χημικής αντίδρασης.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Εξειδίκευση ενζύμου",d:"Η ιδιότητα των ενζύμων να καταλύουν συνήθως μια απλή χημική αντίδραση ή μια σειρά πολύ συγγενικών αντιδράσεων.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Ενέργεια ενεργοποίησης",d:"Η ελάχιστη ενέργεια που πρέπει να προσλάβουν τα αντιδρώντα για να ξεκινήσει η αντίδραση.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Αναστολέας ενζύμου",d:"Ουσία που αναστέλλει, είτε μόνιμα είτε παροδικά, τη δράση ενός ενζύμου.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Αποένζυμο",d:"Το ένζυμο χωρίς το συνένζυμο.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Ολοένζυμο",d:"Το συνένζυμο μαζί με το αποένζυμο.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  {t:"Μεταβολική οδός",d:"Ακολουθία ενζυμικών αντιδράσεων, κατά την οποία το προϊόν της μιας αντίδρασης χρησιμεύει ως υπόστρωμα της επόμενης.",kef:"Κεφ.3",teu:"A",bc:"b-green"},
+  // Κεφ. 4 — Κυτταρικός κύκλος / Μίτωση / Μείωση
+  {t:"Κυτταρικός κύκλος",d:"Το χρονικό διάστημα από τη στιγμή διαίρεσης ενός ευκαρυωτικού κυττάρου ως τη στιγμή που τα θυγατρικά θα διαιρεθούν πάλι. Περιλαμβάνει μεσόφαση και κυτταρική διαίρεση.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Μεσόφαση",d:"Η μεγαλύτερη φάση του κυτταρικού κύκλου, που χωρίζεται σε τρία στάδια: G1, S και G2.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Μίτωση",d:"Τύπος κυτταρικής διαίρεσης, κατά τον οποίο παράγονται δύο θυγατρικά κύτταρα γενετικά όμοια με το μητρικό.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Μείωση",d:"Κυτταρική διαίρεση κατά την οποία παράγονται κύτταρα με τον μισό αριθμό χρωμοσωμάτων, για να γίνουν γαμέτες.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Χρωματίνη",d:"Νουκλεοπρωτεΐνη που αποτελείται από DNA, RNA και πρωτεΐνες. Κατά την κυτταρική διαίρεση συμπυκνώνεται σε χρωμοσώματα.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Χρωμόσωμα",d:"Ευδιάκριτη δομή που σχηματίζεται από τη συμπύκνωση της χρωματίνης κατά την κυτταρική διαίρεση.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Αδελφές χρωματίδες (Α΄)",d:"Κοντές, παχιές ταινίες από νουκλεοπρωτεΐνη, των οποίων το DNA φέρει ταυτόσημες γενετικές πληροφορίες. Συγκρατούνται στο κεντρομερίδιο.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Κεντρομερίδιο",d:"Σχηματισμός στο χρωμόσωμα που συγκρατεί τις αδελφές χρωματίδες.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Ομόλογα χρωμοσώματα (Α΄)",d:"Ζευγάρι χρωμοσωμάτων που είναι όμοια σε σχήμα και μέγεθος, έχουν κεντρομερίδια στην ίδια θέση και περιέχουν γονίδια που ελέγχουν την ίδια ιδιότητα.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Άτρακτος",d:"Σχηματισμός που εμφανίζεται κατά την κυτταρική διαίρεση και συμβάλλει στη διανομή χρωμοσωμάτων στα θυγατρικά κύτταρα.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Γαμέτης",d:"Κύτταρο που περιέχει τον μισό αριθμό χρωμοσωμάτων των σωματικών κυττάρων, δηλαδή ένα χρωμόσωμα από κάθε ζευγάρι. Προέρχεται από τη μείωση.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Απλοειδής οργανισμός (1n)",d:"Ο οργανισμός του οποίου κάθε χρωμόσωμα αντιπροσωπεύεται μία φορά.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Διπλοειδής οργανισμός (2n)",d:"Ο οργανισμός του οποίου κάθε χρωμόσωμα αντιπροσωπεύεται δύο φορές.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Νουκλεοτίδιο (Α΄)",d:"Χημική ένωση που αποτελείται από μία έως τρεις φωσφορικές ομάδες, από μια πεντόζη και μια οργανική αζωτούχα βάση.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"DNA (Α΄)",d:"Νουκλεϊνικό οξύ που αποτελεί το γενετικό υλικό και κατευθύνει τη σύνθεση πρωτεϊνών στα κύτταρα.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Ιστόνες (Α΄)",d:"Πρωτεΐνες με βασικές ιδιότητες που βρίσκονται στη χρωματίνη.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  {t:"Καρυότυπος (Α΄)",d:"Η απεικόνιση των χρωμοσωμάτων όπου φαίνεται ο αριθμός, το μέγεθος και το σχήμα των χρωμοσωμάτων ενός οργανισμού.",kef:"Κεφ.4",teu:"A",bc:"b-amber"},
+  // ===== Β΄ ΤΕΥΧΟΣ =====
+  // Κεφ. 1
+  {t:"Νουκλεόσωμα",d:"Η βασική μονάδα οργάνωσης της χρωματίνης. Αποτελείται από οκτώ μόρια ιστονών γύρω από τα οποία τυλίγεται DNA μήκους 146 ζευγών βάσεων.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Γονιδίωμα",d:"Το γενετικό υλικό ενός κυττάρου. Στα ευκαρυωτικά, αναφέρεται κυρίως στο DNA του πυρήνα.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Πλασμίδια",d:"Μικρά κυκλικά μόρια DNA που βρίσκονται σε μερικά βακτήρια. Περιέχουν γονίδια ανθεκτικότητας σε αντιβιοτικά. Αποτελούν εργαλείο της γενετικής μηχανικής.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Ιστόνες (Β΄)",d:"Ομάδα πρωτεϊνών που αποτελούν συστατικά του νουκλεοσώματος.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Αδελφές χρωματίδες (Β΄)",d:"Συσπειρωμένα ινίδια χρωματίνης που αποτελούν το χρωμόσωμα, συνδέονται στο κεντρομερίδιο και φέρουν ταυτόσημες γενετικές πληροφορίες.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Φωσφοδιεστερικός δεσμός (3΄-5΄)",d:"Ομοιοπολικός δεσμός μεταξύ δύο διαδοχικών νουκλεοτιδίων. Σχηματίζεται μεταξύ του υδροξυλίου του 3΄C του πρώτου νουκλεοτιδίου και της φωσφορικής ομάδας του 5΄C του επόμενου.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Διπλοειδή κύτταρα",d:"Τα κύτταρα στα οποία το γονιδίωμα υπάρχει σε δύο αντίγραφα.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Απλοειδή κύτταρα",d:"Τα κύτταρα στα οποία το γονιδίωμα υπάρχει σε ένα μόνο αντίγραφο.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Καρυότυπος (Β΄)",d:"Απεικόνιση, κατά ζεύγη και σειρά ελαττωμένου μεγέθους, των χρωμοσωμάτων ενός κυττάρου.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Αυτοσωμικά χρωμοσώματα",d:"Τα χρωμοσώματα που είναι μορφολογικά ίδια στο αρσενικό και θηλυκό άτομο. Στον άνθρωπο υπάρχουν 22 ζεύγη.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  {t:"Φυλετικά χρωμοσώματα",d:"Ζευγάρι χρωμοσωμάτων που καθορίζουν το φύλο. Στον άνθρωπο: ΧΧ = θηλυκό, ΧΥ = αρσενικό.",kef:"Κεφ.1",teu:"B",bc:"b-cyan"},
+  // Κεφ. 2 — Αντιγραφή / Μεταγραφή / Μετάφραση / Ρύθμιση
+  {t:"Ημισυντηρητικός τρόπος αντιγραφής",d:"Ο τρόπος αυτοδιπλασιασμού του DNA, κατά τον οποίο τα δύο θυγατρικά μόρια αποτελούνται το καθένα από μία παλιά και μία καινούργια αλυσίδα.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Θέση έναρξης αντιγραφής",d:"Καθορισμένα σημεία από τα οποία αρχίζει η αντιγραφή. Στα βακτήρια: μία θέση. Στα ευκαρυωτικά: πολυάριθμες θέσεις ανά χρωμόσωμα.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Πρωταρχικά τμήματα (RNA)",d:"Τμήματα RNA που συντίθενται κατά την έναρξη της αντιγραφής από το πριμόσωμα.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Κεντρικό δόγμα μοριακής βιολογίας",d:"Σχηματική απεικόνιση της μεταφοράς της γενετικής πληροφορίας: DNA → RNA → Πρωτεΐνη.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Γονίδιο",d:"Τμήμα DNA στο οποίο περιέχονται οι πληροφορίες που καθορίζουν τη σύνθεση ενός πολυπεπτιδίου ή ενός μορίου RNA.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Γονιδιακή έκφραση",d:"Οι πορείες της μεταγραφής και μετάφρασης των γονιδίων.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Κωδική αλυσίδα",d:"Η αλυσίδα του DNA του γονιδίου που έχει όμοια αλληλουχία με το RNA που συντίθεται από αυτό.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Μη κωδική (μεταγραφόμενη) αλυσίδα",d:"Η αλυσίδα της διπλής έλικας του DNA που χρησιμοποιείται ως καλούπι για τη σύνθεση RNA κατά τη μεταγραφή.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Υποκινητής",d:"Περιοχή DNA ακριβώς μπροστά από το γονίδιο. Σε αυτόν προσδένεται η RNA-πολυμεράση με τη βοήθεια των μεταγραφικών παραγόντων.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Εξώνια",d:"Οι αλληλουχίες DNA των γονιδίων που τελικά μεταφράζονται σε αμινοξέα.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Εσώνια",d:"Οι ενδιάμεσες αλληλουχίες DNA των γονιδίων που δεν μεταφράζονται σε αμινοξέα. Αφαιρούνται από το πρόδρομο mRNA.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Πρόδρομο mRNA",d:"Το RNA που παράγεται κατά τη μεταγραφή σε ευκαρυωτικό κύτταρο. Περιέχει εξώνια και εσώνια.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Ωρίμανση mRNA",d:"Διαδικασία κατά την οποία τα ριβονουκλεοπρωτεϊνικά σωματίδια κόβουν και απομακρύνουν τα εσώνια, συρράπτουν τα εξώνια → ώριμο mRNA.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Ώριμο mRNA",d:"Το mRNA που προκύπτει μετά την ωρίμανση. Περιέχει εξώνια και δύο αμετάφραστες περιοχές (5΄ και 3΄ άκρο).",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Γενετικός κώδικας",d:"Κώδικας αντιστοίχισης τριπλετών νουκλεοτιδίων (κωδικονίων) με αμινοξέα. Είναι τριπλέτας, συνεχής, μη επικαλυπτόμενος, σχεδόν καθολικός, εκφυλισμένος.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Κωδικόνιο",d:"Μια τριάδα νουκλεοτιδίων του γονιδίου ή mRNA που κωδικοποιεί ένα αμινοξύ ή τη λήξη της μετάφρασης.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Αντικωδικόνιο",d:"Τριπλέτα νουκλεοτιδίων του tRNA, συμπληρωματική με αντίστοιχο κωδικόνιο του mRNA.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Μεταφορικό RNA (tRNA)",d:"Είδος RNA που συνδέεται με ένα συγκεκριμένο αμινοξύ και το μεταφέρει στο ριβόσωμα για πρωτεϊνοσύνθεση.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Αγγελιαφόρο RNA (mRNA)",d:"Το είδος RNA που μεταφέρει την πληροφορία του DNA για την παραγωγή πολυπεπτιδικής αλυσίδας. Στα ευκαρυωτικά περιέχει μόνο εξώνια και αμετάφραστες περιοχές.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Ριβοσωμικό RNA (rRNA)",d:"Το είδος RNA που συνδέεται με πρωτεΐνες και σχηματίζει το ριβόσωμα.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Πολύσωμα",d:"Το σύμπλεγμα του mRNA και των ριβοσωμάτων που το μεταφράζουν ταυτόχρονα.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Οπερόνιο",d:"Ομάδα γονιδίων στο γονιδίωμα προκαρυωτικών που υπόκεινται σε κοινό έλεγχο. Τα γονίδια ελέγχουν ένζυμα κοινής μεταβολικής οδού.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Επαγωγέας (οπερονίου λακτόζης)",d:"Ο δισακχαρίτης λακτόζη που προσδένεται στην πρωτεΐνη-καταστολέα και δεν της επιτρέπει να προσδεθεί στον χειριστή.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  {t:"Κυτταρική διαφοροποίηση",d:"Η εξειδίκευση των κυττάρων για να εκτελέσουν επιμέρους λειτουργίες. Ξεκινά στα πρώτα στάδια της εμβρυογένεσης.",kef:"Κεφ.2",teu:"B",bc:"b-blue"},
+  // Κεφ. 4
+  {t:"Ανασυνδυασμένο DNA",d:"Κάθε μόριο DNA που δημιουργείται από τη σύνδεση κομματιών DNA προερχόμενων από τους ίδιους ή διαφορετικούς οργανισμούς.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"Κλωνοποίηση",d:"Η παραγωγή πολλών αντιγράφων ενός μορίου, κυττάρου ή οργανισμού μετά από επαναλαμβανόμενους κύκλους αντιγραφής.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"Κλώνος",d:"Σύνολο πανομοιότυπων μορίων, κυττάρων ή οργανισμών.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"Φορέας κλωνοποίησης",d:"Γενετικό στοιχείο (βακτηριοφάγος ή πλασμίδιο) που χρησιμοποιείται για τη μεταφορά DNA σε κύτταρο-ξενιστή.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"Περιοριστική ενδονουκλεάση",d:"Ένζυμο που κόβει το DNA σε θέσεις συγκεκριμένης αλληλουχίας νουκλεοτιδίων. Παράγεται από βακτήρια για προστασία από ξένο DNA.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"Μετασχηματισμός (βακτηρίων)",d:"Η γενετική αλλαγή ιδιοτήτων βακτηριακού κυττάρου μετά από εισαγωγή DNA στο γονιδίωμά του.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"PCR — Αλυσιδωτή αντίδραση πολυμεράσης",d:"Μέθοδος δημιουργίας μεγάλου αριθμού αντιγράφων συγκεκριμένου τμήματος DNA χωρίς τη μεσολάβηση ζωντανού κυττάρου.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"Υβριδοποίηση",d:"Η σύνδεση δύο μονόκλωνων αλυσίδων DNA ή DNA-RNA με δεσμούς υδρογόνου σύμφωνα με τον κανόνα της συμπληρωματικότητας.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"DNA βιβλιοθήκη",d:"Συλλογή κλωνοποιημένων τμημάτων DNA που αντιπροσωπεύουν ολόκληρο το γονιδίωμα (γονιδιωματική) ή αντίγραφα mRNA (cDNA βιβλιοθήκη).",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  {t:"Ανιχνευτής",d:"Μακρομόριο (DNA, RNA ή αντίσωμα) με ιχνηθέτηση, που χρησιμοποιείται για τον εντοπισμό μορίων-στόχων.",kef:"Κεφ.4",teu:"B",bc:"b-green"},
+  // Κεφ. 5 — Γενετική Mendel
+  {t:"Αλληλόμορφα γονίδια",d:"Γονίδια που ελέγχουν με διαφορετικό τρόπο την ίδια ιδιότητα και βρίσκονται στην ίδια θέση στα ομόλογα χρωμοσώματα.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Γονότυπος",d:"Η γενετική σύσταση ενός ατόμου. Το σύνολο των αλληλόμορφων γονιδίων που φέρει ένας οργανισμός.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Φαινότυπος",d:"Τα παρατηρούμενα βιοχημικά, φυσιολογικά ή μορφολογικά χαρακτηριστικά ενός οργανισμού που καθορίζονται από την αλληλεπίδραση γονότυπου-περιβάλλοντος.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Επικρατές αλληλόμορφο",d:"Γονίδιο που εκφράζεται στα άτομα διπλοειδών οργανισμών ακόμα και όταν βρίσκεται σε ένα αντίγραφο.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Υπολειπόμενο αλληλόμορφο",d:"Γονίδιο που εκφράζεται μόνο στα ομόζυγα άτομα διπλοειδών οργανισμών, όχι στα ετερόζυγα.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Ετερόζυγο άτομο",d:"Διπλοειδής οργανισμός που έχει δύο διαφορετικά αλληλόμορφα για ένα ή περισσότερα γονίδια.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Ομόζυγο άτομο",d:"Διπλοειδής οργανισμός που έχει δύο πανομοιότυπα αλληλόμορφα για ένα ή περισσότερα γονίδια.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Ατελώς επικρατή αλληλόμορφα",d:"Γονίδια που προσδίδουν στα ετερόζυγα άτομα φαινότυπο ενδιάμεσο μεταξύ των δύο ομόζυγων.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Συνεπικρατή αλληλόμορφα",d:"Γονίδια που εκφράζονται ταυτόχρονα στον φαινότυπο των ετερόζυγων ατόμων.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Διασταύρωση ελέγχου",d:"Διασταύρωση για την εύρεση του γονότυπου ατόμου άγνωστου γονότυπου, με ομόζυγο υπολειπόμενο άτομο.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Φορέας (γενετικής ασθένειας)",d:"Άτομο ετερόζυγο για συγκεκριμένο αλληλόμορφο που σχετίζεται με ασθένεια.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  {t:"Φυλοσύνδετη κληρονομικότητα",d:"Ο τρόπος κληρονόμησης ιδιοτήτων που καθορίζονται από γονίδια σε συγκεκριμένη περιοχή του Χ χρωμοσώματος χωρίς αλληλόμορφα στο Υ.",kef:"Κεφ.5",teu:"B",bc:"b-violet"},
+  // Κεφ. 6
+  {t:"Μετάλλαξη",d:"Αλλαγή στο γενετικό υλικό ενός οργανισμού.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Γονιδιακή μετάλλαξη",d:"Αλλαγή στο γενετικό υλικό που αφορά μικρό αριθμό βάσεων.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Δρεπανοκυτταρική αναιμία",d:"Γενετική ασθένεια όπου οι πάσχοντες έχουν ερυθροκύτταρα δρεπανοειδούς σχήματος λόγω παθολογικής αιμοσφαιρίνης S.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Θαλασσαιμία",d:"Αιμοσφαιρινοπάθεια που οφείλεται σε ελαττωμένη σύνθεση α- ή β-αλυσίδων αιμοσφαιρινών.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Μεταλλαξογόνοι παράγοντες",d:"Διάφοροι παράγοντες του περιβάλλοντος (χημικές ουσίες και ακτινοβολίες) που προκαλούν μεταλλάξεις.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Πρωτο-ογκογονίδια",d:"Γονίδια φυσιολογικά στο ανθρώπινο γονιδίωμα που ενεργοποιούν τον κυτταρικό πολλαπλασιασμό όταν αυτός είναι απαραίτητος.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Ογκοκατασταλτικά γονίδια",d:"Γονίδια που ελέγχουν και καταστέλλουν την κυτταρική διαίρεση όποτε είναι απαραίτητο.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Αμνιοπαρακέντηση",d:"Εξέταση προγεννητικού ελέγχου κατά την οποία λαμβάνεται αμνιακό υγρό με βελόνα από τον αμνιακό σάκο.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  {t:"Γενετική καθοδήγηση",d:"Διαδικασία κατά την οποία επιστήμονες πληροφορούν ενδιαφερόμενα άτομα σχετικά με πιθανότητες απόκτησης απογόνων που θα πάσχουν από γενετική ασθένεια.",kef:"Κεφ.6",teu:"B",bc:"b-rose"},
+  // Κεφ. 7 — Βιοτεχνολογία / Καλλιέργεια
+  {t:"Βιοτεχνολογία",d:"Ο συνδυασμός επιστήμης και τεχνολογίας με στόχο την εφαρμογή γνώσεων από τη μελέτη ζωντανών οργανισμών για την παραγωγή σε ευρεία κλίμακα χρήσιμων προϊόντων.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Βιοαντιδραστήρας (ζυμωτήρας)",d:"Δοχείο μέσα στο οποίο πραγματοποιείται βιολογική αντίδραση, συνήθως ζύμωση ή βιομετατροπή. Το μέγεθός του κυμαίνεται από 3 L (εργαστήριο) έως χιλιάδες L (βιομηχανία).",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Εμβολιασμός (καλλιέργειας)",d:"Η προσθήκη μικρής ποσότητας κυττάρων από τον μικροοργανισμό που θέλουμε να καλλιεργήσουμε στο θρεπτικό υλικό.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Ζύμωση",d:"Υπό στενή έννοια: σειρά αντιδράσεων μεταβολισμού κάτω από αναερόβιες συνθήκες με παραγωγή αιθυλικής αλκοόλης ή γαλακτικού οξέος. Υπό ευρεία έννοια: η ανάπτυξη μικροοργανισμών σε υγρό θρεπτικό υλικό υπό οποιεσδήποτε συνθήκες.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Λανθάνουσα φάση (καλλιέργειας)",d:"Η περίοδος κατά την οποία ο αρχικός αριθμός μικροοργανισμών παραμένει σταθερός, ενώ οι μικροοργανισμοί προσαρμόζονται στις συνθήκες της νέας καλλιέργειας.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Εκθετική φάση (καλλιέργειας)",d:"Η φάση κατά την οποία οι μικροοργανισμοί αυξάνονται με εκθετικό ρυθμό, επειδή οι συνθήκες ανάπτυξής τους είναι ιδανικές.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Κλειστή καλλιέργεια",d:"Τύπος ζύμωσης όπου τοποθετείται ορισμένη ποσότητα θρεπτικού υλικού και η καλλιέργεια συνεχίζεται μέχρι την παραγωγή του επιθυμητού προϊόντος χωρίς εξωγενή παρέμβαση.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Συνεχής καλλιέργεια",d:"Τύπος καλλιέργειας όπου οι μικροοργανισμοί τροφοδοτούνται συνεχώς με θρεπτικά, ενώ ταυτόχρονα απομακρύνονται κύτταρα και άχρηστα προϊόντα.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Αποστείρωση",d:"Διαδικασία απομάκρυνσης ή θανάτωσης όλων των ζωντανών οργανισμών από κάποιο υλικό. Γίνεται με φιλτράρισμα, θερμοκρασία, ακτινοβολία ή χημικές ουσίες.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Τελική κατεργασία",d:"Η διεργασία καθαρισμού του προϊόντος από τον βιοαντιδραστήρα από τις προσμίξεις που περιέχει (χρωματογραφία, εκχύλιση, απόσταξη).",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Βιομάζα",d:"Μεγάλη ποσότητα οργανικής βιολογικής ύλης που περιλαμβάνει ζωντανά και νεκρά κύτταρα μαζί με τα συστατικά τους.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Άγαρ",d:"Πολυσακχαρίτης από φύκη που χρησιμοποιείται για στερεά θρεπτικά υλικά, λόγω της ιδιότητάς του να στερεοποιείται σε θερμοκρασίες κάτω των 45°C.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  {t:"Αυτότροφοι μικροοργανισμοί",d:"Μικροοργανισμοί που χρησιμοποιούν ως πηγή άνθρακα το CO₂ της ατμόσφαιρας.",kef:"Κεφ.7",teu:"B",bc:"b-amber"},
+  // Κεφ. 8 — Εφαρμογές Βιοτεχνολογίας
+  {t:"Γονιδιακή θεραπεία",d:"Η διαδικασία με την οποία μια ασθένεια μπορεί να θεραπευτεί με γενετική τροποποίηση σωματικών κυττάρων ενός ασθενούς.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Γονιδιακή θεραπεία ex-vivo",d:"Τα κύτταρα τροποποιούνται έξω από το σώμα του ασθενούς και εισάγονται πάλι σε αυτόν.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Γονιδιακή θεραπεία in-vivo",d:"Οι ιοί-φορείς εισάγονται απευθείας στον οργανισμό και μετασχηματίζουν τα κύτταρα στόχους.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Μονοκλωνικό αντίσωμα",d:"Αντίσωμα που παράγεται από έναν κλώνο Β-λεμφοκυττάρων, γι' αυτό έχει εξειδίκευση για έναν μόνο αντιγονικό καθοριστή.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Υβρίδωμα",d:"Υβριδική κυτταρική σειρά από σύντηξη καρκινικού κυττάρου με λεμφοκύτταρο. Είναι αθάνατη (από καρκινικό) και παράγει μονοκλωνικά αντισώματα (από λεμφοκύτταρο).",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Ινσουλίνη",d:"Πρωτεϊνική ορμόνη που παράγεται από το πάγκρεας και ρυθμίζει τον μεταβολισμό των υδατανθράκων και το ποσοστό γλυκόζης στο αίμα.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Ιντερφερόνες",d:"Αντι-ιικές πρωτεΐνες που παράγονται από μολυσμένα κύτταρα και επάγουν παραγωγή προστατευτικών πρωτεϊνών σε γειτονικά υγιή κύτταρα. Μερικές έχουν αντικαρκινική δράση.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Αντιγόνο",d:"Οποιαδήποτε ουσία που αναγνωρίζεται από το ανοσοποιητικό σύστημα ως ξένη προς τον οργανισμό.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Αντιγονικός καθοριστής",d:"Το τμήμα του αντιγόνου που αναγνωρίζεται από ένα αντίσωμα.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Κυστική ίνωση",d:"Συχνή αυτοσωμική υπολειπόμενη ασθένεια που οφείλεται σε μετάλλαξη γονιδίου του 7ου χρωμοσώματος. Χαρακτηρίζεται από παραγωγή πυκνής βλέννας που φράσσει όργανα και πόρους.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Απαμινάση αδενοσίνης (ADA)",d:"Ένζυμο του μεταβολισμού πουρινών (κωδικοποιείται από γονίδιο του 20ου χρωμοσώματος). Η έλλειψή του προκαλεί σοβαρή ανοσοβιολογική ανεπάρκεια.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  {t:"Φαρμακευτικές πρωτεΐνες",d:"Πρωτεΐνες που χρησιμοποιούνται ως φάρμακα (π.χ. ινσουλίνη, αυξητική ορμόνη). Αρκετές παράγονται από γενετικά τροποποιημένους οργανισμούς.",kef:"Κεφ.8",teu:"B",bc:"b-violet"},
+  // Κεφ. 9 — Διαγονιδιακοί οργανισμοί / Κλωνοποίηση
+  {t:"Διαγονιδιακοί οργανισμοί",d:"Φυτικοί και ζωικοί οργανισμοί που έχουν δημιουργηθεί με τεχνικές Γενετικής Μηχανικής και περιέχουν γονίδια από άλλον οργανισμό, συνήθως διαφορετικού είδους.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Agrobacterium tumefaciens",d:"Βακτήριο που ζει στο έδαφος και διαθέτει τη φυσική ικανότητα να μολύνει φυτικά κύτταρα μεταφέροντας σε αυτά το πλασμίδιο Ti.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Πλασμίδιο Ti",d:"Πλασμίδιο του Agrobacterium tumefaciens που ενσωματώνεται στο γενετικό υλικό φυτών και δημιουργεί εξογκώματα (όγκους). Αποτελεί φορέα κλωνοποίησης σε φυτικά κύτταρα.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Bacillus thuringiensis",d:"Βακτήριο που παράγει ισχυρή εντομοκτόνο τοξίνη. Χρησιμοποιείται για τη δημιουργία ποικιλιών Bt — φυτών ανθεκτικών σε έντομα.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Ποικιλίες Bt",d:"Γενετικά τροποποιημένα φυτά που έχουν στο γονιδίωμά τους το γονίδιο παραγωγής εντομοκτόνου τοξίνης από το βακτήριο Bacillus thuringiensis.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Μικροέγχυση",d:"Μέθοδος μεταφοράς DNA με τη βοήθεια μικροβελόνας στον πυρήνα ζωικού ή φυτικού κυττάρου.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Ζυγωτό",d:"Το γονιμοποιημένο ωάριο.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Θετή μητέρα",d:"Θηλυκό ζώο στο οποίο έχει γίνει επαγωγή κύησης και δέχεται τροποποιημένο ζυγωτό (διαγονιδιακά ζώα) ή έμβρυο (κλωνοποίηση) άλλου θηλυκού.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Gene pharming",d:"Ο τρόπος παραγωγής φαρμακευτικών πρωτεϊνών από διαγονιδιακά ζώα.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"ΑΑΤ (α1-αντιθρυψίνη)",d:"Ανθρώπινη πρωτεΐνη που παράγεται στο ήπαρ. Η απουσία της λόγω μετάλλαξης οδηγεί σε γενετική ασθένεια με εμφύσημα.",kef:"Κεφ.9",teu:"B",bc:"b-rose"},
+  {t:"Παράγοντας ΙΧ",d:"Πρωτεΐνη που συμμετέχει στον μηχανισμό πήξης αίματος. Χορηγείται σε άτομα που πάσχουν από αιμορροφιλία Β.",kef:"Κεφ.9",teu:"B",bc:"b-rose"}
+];
+
+// ============================================================
+// BUILD CHAPTER FILTER OPTIONS
+// ============================================================
+(function buildFilters() {
+  var kefsA = [], kefsB = [], seen = {};
+  glossaryData.forEach(function(g) {
+    var k = g.teu + '_' + g.kef;
+    if (!seen[k]) { seen[k] = 1; if (g.teu === 'A') kefsA.push(g.kef); else kefsB.push(g.kef); }
+  });
+  function toOptions(arr, teu) {
+    return arr.map(function(k) { return '<option value="'+teu+'_'+k+'">'+teu+'\u02b9 - '+k+'</option>'; }).join('');
+  }
+  var kefSel = document.getElementById('filterKef');
+  kefSel.innerHTML = '<option value="">Κεφάλαιο: Όλα</option>' + toOptions(kefsA,'A') + toOptions(kefsB,'B');
+  var fcKefSel = document.getElementById('fcKef');
+  fcKefSel.innerHTML = '<option value="">Όλα τα Κεφάλαια</option>' + toOptions(kefsA,'A') + toOptions(kefsB,'B');
+})();
+
+// ============================================================
+// GLOSSARY FILTER + RENDER
+// ============================================================
+function filterTerms() {
+  var q = document.getElementById('termSearch').value.toLowerCase();
+  var teuF = document.getElementById('filterTeuchos').value;
+  var kefF = document.getElementById('filterKef').value;
+  var filtered = glossaryData.filter(function(g) {
+    var matchQ = !q || g.t.toLowerCase().includes(q) || g.d.toLowerCase().includes(q);
+    var matchT = !teuF || g.teu === teuF;
+    var matchK = !kefF || (g.teu + '_' + g.kef) === kefF;
+    return matchQ && matchT && matchK;
+  });
+  renderGlossary(filtered);
+}
+
+function renderGlossary(data) {
+  var grid = document.getElementById('glossaryGrid');
+  var rc = document.getElementById('resultCount');
+  if (data.length === 0) {
+    grid.innerHTML = '<div class="no-results">Δεν βρέθηκαν όροι.</div>';
+    rc.textContent = '0 αποτελέσματα';
+    return;
+  }
+  rc.textContent = data.length + ' όροι';
+  grid.innerHTML = data.map(function(g, i) {
+    return '<div class="term-card" id="tc'+i+'">' +
+      '<div class="term-header" onclick="toggleTerm(\'tc'+i+'\')">' +
+        '<div class="term-left">' +
+          '<span class="badge '+g.bc+'">'+g.teu+'\u02b9 '+g.kef+'</span>' +
+          '<span class="term-name">'+g.t+'</span>' +
+        '</div>' +
+        '<span class="term-toggle">▼</span>' +
+      '</div>' +
+      '<div class="term-body"><p class="term-def">'+g.d+'</p></div>' +
+    '</div>';
+  }).join('');
+}
+
+function toggleTerm(id) {
+  var card = document.getElementById(id);
+  card.classList.toggle('expanded');
+  var body = card.querySelector('.term-body');
+  body.classList.toggle('open');
+}
+
+// Init glossary
+filterTerms();
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+var fcData = [], fcIndex = 0;
+
+function loadFlashcards() {
+  var teuF = document.getElementById('fcTeuchos').value;
+  var kefF = document.getElementById('fcKef').value;
+  fcData = glossaryData.filter(function(g) {
+    var matchT = !teuF || g.teu === teuF;
+    var matchK = !kefF || (g.teu + '_' + g.kef) === kefF;
+    return matchT && matchK;
+  });
+  fcIndex = 0;
+  showCard();
+}
+
+function showCard() {
+  var card = document.getElementById('fcCard');
+  card.classList.remove('flipped');
+  document.getElementById('fcCounter').textContent = (fcData.length ? fcIndex+1 : 0) + ' / ' + fcData.length;
+  if (fcData.length === 0) {
+    document.getElementById('fcQ').textContent = 'Δεν υπάρχουν κάρτες για αυτή την επιλογή.';
+    document.getElementById('fcA').textContent = '';
+    return;
+  }
+  var g = fcData[fcIndex];
+  document.getElementById('fcQ').textContent = g.t;
+  document.getElementById('fcA').textContent = g.d;
+}
+
+function flipCard() { document.getElementById('fcCard').classList.toggle('flipped'); }
+function nextCard() { if (!fcData.length) return; fcIndex = (fcIndex+1) % fcData.length; showCard(); }
+function prevCard() { if (!fcData.length) return; fcIndex = (fcIndex - 1 + fcData.length) % fcData.length; showCard(); }
+
+function shuffleCards() {
+  for (var i = fcData.length-1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i+1));
+    var tmp = fcData[i]; fcData[i] = fcData[j]; fcData[j] = tmp;
+  }
+  fcIndex = 0; showCard();
+}
+
+loadFlashcards();
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ============================================================
+// ACCORDION
+// ============================================================
+function toggleAcc(btn) {
+  btn.classList.toggle('open');
+  var body = btn.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ============================================================
+// KEYBOARD NAVIGATION
+// ============================================================
+document.addEventListener('keydown', function(e) {
+  var fcTab = document.getElementById('tab-flashcards');
+  if (!fcTab.classList.contains('active')) return;
+  if (e.key === 'ArrowRight') nextCard();
+  else if (e.key === 'ArrowLeft') prevCard();
+  else if (e.key === ' ') { e.preventDefault(); flipCard(); }
+});
+</script>
+</body>
+</html>
